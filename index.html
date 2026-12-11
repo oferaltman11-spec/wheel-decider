@@ -1,14 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="description" content="Use the #1 Rigged Wheel for pranks. Our rigged wheel spinner lets you set custom selection order, use rigging tools, and activate Ghost Mode to always win bets.">
+  <meta name="description" content="Free rigged wheel spinner: secretly pick which name wins, set the whole win order, then spin in front of your friends. Ghost Mode hides every control so it looks like a normal random wheel.">
 <meta name="keywords" content="rigged wheel, rigged wheel spinner, fake wheel, predetermined wheel, prank wheel, rigged decision maker, rigged prize wheel, random wheel rigged">
+<link rel="canonical" href="https://oferaltman11-spec.github.io/wheel-decider/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oferaltman11-spec.github.io/wheel-decider/">
+<meta property="og:title" content="Rigged Wheel Spinner – Choose Who Wins">
+<meta property="og:description" content="A spinner wheel that looks random but lands where you decide. Perfect for pranks.">
+<meta name="twitter:card" content="summary">
 
   <meta name="google-site-verification" content="mdc8diI0DC7zL5v75CqWX2ApSv18ZCdRztZ_6VPj37E" />
   
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rigged Wheel Decider</title>
+<title>Rigged Wheel Spinner – Choose Who Wins | Free Prank Wheel</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Rigged Wheel Spinner",
+      "alternateName": "Rigged Wheel Decider",
+      "url": "https://oferaltman11-spec.github.io/wheel-decider/",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "Any (runs in your web browser)",
+      "description": "A spinner wheel where you secretly choose which entry wins, or set the full winning order, then spin it in front of friends. Ghost Mode hides all rigging controls.",
+      "offers": [
+        { "@type": "Offer", "name": "Rigged wheel", "price": "0", "priceCurrency": "CAD" },
+        { "@type": "Offer", "name": "Ghost Mode", "price": "3.50", "priceCurrency": "CAD" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Can I make a spinner wheel land on a specific name?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add your names, open the rigging panel and choose which name wins the first or final spin, or drag the names into the exact order you want them to win. The wheel still spins and slows down naturally, so it looks random." } },
+        { "@type": "Question", "name": "Will people be able to tell the wheel is rigged?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not if you use Ghost Mode. It switches the page to a plain, ordinary-looking wheel and hides every rigging control. Press Shift + S to switch it on or off without touching the screen." } },
+        { "@type": "Question", "name": "Is the rigged wheel free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Adding names, rigging the result and spinning are free. Ghost Mode, which hides the rigging controls, is $3.50 CAD every two weeks and can be cancelled anytime." } },
+        { "@type": "Question", "name": "What can I use a rigged wheel for?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Harmless pranks and fun with friends: deciding who does the dishes, who picks the movie, who pays for snacks, or a surprise reveal at a party. Please keep it fun and don't use it for real prize draws, raffles or giveaways where people expect a fair result." } }
+      ]
+    }
+  ]
+}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 <style>
@@ -72,6 +111,16 @@
 
   body.ghost-mode .tab-rigged, body.ghost-mode #ghostRigIndicator, body.ghost-mode #ghostToggleWrapper { display: none !important; }
   .locked-state { opacity: 0.5; pointer-events: none; }
+
+  .seo-info { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgba(201,168,76,0.2); max-width: 760px; color: var(--text-on-dark); line-height: 1.65; font-size: 0.95rem; }
+  .seo-info h2 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .seo-info h3 { font-family: 'Playfair Display', serif; color: var(--gold-light); font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
+  .seo-info p, .seo-info li { opacity: 0.85; margin-bottom: 0.6rem; }
+  .seo-info ol { padding-left: 1.3rem; }
+  .seo-info details { border: 1px solid rgba(201,168,76,0.2); border-radius: 8px; padding: 0.7rem 1rem; margin-bottom: 0.6rem; background: rgba(255,255,255,0.03); }
+  .seo-info summary { cursor: pointer; font-weight: 600; color: var(--gold-light); }
+  .seo-info details p { margin: 0.6rem 0 0; }
+  body.ghost-mode .seo-info { display: none; }
 </style>
 </head>
 <body>
@@ -114,7 +163,7 @@
 
 <div class="wrapper">
   <header>
-    <div class="logo"><span id="titleMain">Rigged Wheel Decider</span> <span class="rigged-badge">RIGGED</span></div>
+    <h1 class="logo"><span id="titleMain">Rigged Wheel Decider</span> <span class="rigged-badge">RIGGED</span></h1>
     <div id="ghostToggleWrapper" style="display:flex; align-items:center; gap:10px;">
       <span style="font-family:'DM Mono'; font-size:0.65rem; color:var(--gold-dark); opacity:0.7;">Shift + S</span>
       <button onclick="toggleGhost()" style="background:none; border:1px solid var(--gold); color:var(--gold); padding:8px 16px; border-radius:20px; cursor:pointer;">👻 Ghost Mode</button>
@@ -186,6 +235,40 @@
       </div>
     </div>
   </div>
+
+  <section class="seo-info" id="about">
+    <h2>Rigged Wheel Spinner: choose who wins</h2>
+    <p>This is a spinner wheel that looks completely random but lands exactly where you decide. Type in your names or options, pick the winner in secret, and spin it in front of everyone. The wheel speeds up and slows down naturally, so nobody suspects a thing.</p>
+
+    <h3>How to rig the wheel</h3>
+    <ol>
+      <li>Add your entries, or paste a whole list at once.</li>
+      <li>Open the rigging panel and choose which entry wins the first or last spin, or drag the entries into the exact order you want them to come up.</li>
+      <li>Turn on Ghost Mode (or press Shift + S) so the page looks like an ordinary random wheel.</li>
+      <li>Spin it and enjoy the reactions.</li>
+    </ol>
+
+    <h3>Ideas for a predetermined wheel</h3>
+    <p>Decide who does the dishes, who picks the movie, who pays for snacks or who goes first in a game, or set up a surprise reveal at a party. It works on phones, tablets and laptops with nothing to install.</p>
+
+    <h3>Frequently asked questions</h3>
+    <details>
+      <summary>Can I make a spinner wheel land on a specific name?</summary>
+      <p>Yes. Add your names, open the rigging panel and choose which name wins the first or final spin, or drag the names into the exact order you want them to win. The wheel still spins and slows down naturally, so it looks random.</p>
+    </details>
+    <details>
+      <summary>Will people be able to tell the wheel is rigged?</summary>
+      <p>Not if you use Ghost Mode. It switches the page to a plain, ordinary-looking wheel and hides every rigging control. Press Shift + S to switch it on or off without touching the screen.</p>
+    </details>
+    <details>
+      <summary>Is the rigged wheel free?</summary>
+      <p>Yes. Adding names, rigging the result and spinning are free. Ghost Mode, which hides the rigging controls, is $3.50 CAD every two weeks and can be cancelled anytime.</p>
+    </details>
+    <details>
+      <summary>What can I use a rigged wheel for?</summary>
+      <p>Harmless pranks and fun with friends: deciding who does the dishes, who picks the movie, who pays for snacks, or a surprise reveal at a party. Please keep it fun and don't use it for real prize draws, raffles or giveaways where people expect a fair result.</p>
+    </details>
+  </section>
 </div>
 
 <script>
