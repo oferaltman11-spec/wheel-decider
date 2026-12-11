@@ -452,6 +452,7 @@ function toggleGhost() {
   if (!hasPaid) { openAccessModal(); return; }
 
   const g = document.body.classList.toggle('ghost-mode'); 
+  if (g) hideNotify(); // never leave a rigging message on screen in Ghost Mode
   document.getElementById('titleMain').innerText = g ? "Wheel Decider" : "Rigged Wheel Decider"; 
   switchTab('entries'); 
 }
