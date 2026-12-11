@@ -89,6 +89,24 @@
   </div>
 </div>
 
+<div id="accessModal" class="modal">
+  <div class="modal-content">
+    <h3 style="margin-bottom:12px; font-family:'Playfair Display';">Unlock Ghost Mode</h3>
+    <p style="font-size:0.8rem; margin-bottom:15px; opacity:0.8;">Already subscribed? Enter the email you used at checkout.</p>
+    <form id="accessForm" onsubmit="submitAccessEmail(event)">
+      <input id="accessEmail" type="email" required autocomplete="email" placeholder="you@example.com" style="width:100%; background:rgba(0,0,0,0.2); border:1px solid var(--gold-dark); border-radius:8px; color:inherit; padding:12px; font-size:0.95rem; outline:none;">
+      <div id="accessError" style="min-height:1.2em; margin-top:8px; font-size:0.75rem; color:var(--red);"></div>
+      <button id="accessSubmit" type="submit" class="btn-spin" style="width:100%; padding:10px; margin-top:6px;">Unlock</button>
+    </form>
+    <div style="margin:18px 0 12px; height:1px; background:rgba(201,168,76,0.2);"></div>
+    <p style="font-size:0.8rem; margin-bottom:10px; opacity:0.8;">Not subscribed yet?</p>
+    <div style="display:flex; gap:12px; align-items:center;">
+      <button onclick="goToCheckout()" style="flex:1; background:var(--gold-dark); color:white; border:none; padding:10px; border-radius:6px; cursor:pointer;">Subscribe &middot; $3.50 CAD / 2 weeks</button>
+      <button onclick="closeAccessModal()" style="background:none; border:none; color:var(--gold); cursor:pointer; font-size:0.85rem;">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <div id="notifyBanner">
   <span id="notifyMsg">Action Successful</span>
   <span onclick="hideNotify()" style="cursor:pointer; font-weight:bold; font-size:1.2rem;">×</span>
@@ -172,14 +190,23 @@
 
 <script>
 // --- SUBSCRIPTION SETTINGS ---
-// Change this key once a month (e.g., 'GHOST_JUNE_26') to rotate access links
-const CURRENT_VALID_KEY = 'GHOST_ACCESS_2026'; 
+// Access is checked against Stripe by our Cloudflare Worker: customers unlock with the
+// email they paid with, and lose access automatically when they cancel. No key rotation needed.
+const VERIFY_URL = 'https://wheel-access.riggewheel.workers.dev/verify';
+const PAYMENT_LINK = 'https://buy.stripe.com/28EfZhdj6ewBgtd0pE7IY01';
+const RECHECK_MS = 24 * 60 * 60 * 1000;   // re-confirm subscription once a day
+// Old shared-link access (?key=...) keeps working until this date, then those users enter their email.
+const LEGACY_KEY_HASH = '0a338c1577c3a9baa91152c65e94db5752092b2e73b8a8d612faafe3bab78b66';
+const LEGACY_UNTIL = Date.parse('2027-02-01T00:00:00-05:00');
 
 const COLORS = ['#c0392b','#2980b9','#c9a84c','#27ae60','#8e44ad','#f39c12','#16a085','#2c3e50'];
 let entries = [{name:'Option 1',weight:1,color:COLORS[0],exhausted:false},{name:'Option 2',weight:1,color:COLORS[1],exhausted:false},{name:'Option 3',weight:1,color:COLORS[2],exhausted:false},{name:'Option 4',weight:1,color:COLORS[3],exhausted:false}];
 let spinHistory = [], isSpinning = false, currentRotation = 0, lockedSeq = null, activeOverride = null;
 
-let hasPaid = localStorage.getItem('subscriptionKey') === CURRENT_VALID_KEY;
+function readAccess() { try { return JSON.parse(localStorage.getItem('wheelAccess')); } catch (e) { return null; } }
+function saveAccess(a) { try { localStorage.setItem('wheelAccess', JSON.stringify(a)); } catch (e) {} hasPaid = true; }
+function clearAccess() { try { localStorage.removeItem('wheelAccess'); } catch (e) {} hasPaid = false; }
+let hasPaid = !!readAccess();
 
 const canvas = document.getElementById('wheelCanvas'), ctx = canvas.getContext('2d');
 
@@ -334,15 +361,7 @@ function resetAll() { entries.forEach(e=>e.exhausted=false); spinHistory=[]; cur
 function clearAllRigging() { lockedSeq=null; activeOverride=null; document.getElementById('overrideControls').classList.remove('locked-state'); updateUI(); showNotify("Rigging Cleared"); }
 
 function toggleGhost() { 
-  if (!hasPaid) {
-    // ⚠ REPLACE WITH YOUR RECURRING STRIPE PAYMENT LINK
-    const stripePaymentLink = "https://buy.stripe.com/28EfZhdj6ewBgtd0pE7IY01";
-    
-    if (confirm("Ghost Mode requires an active subscription. Click OK to subscribe")) {
-      window.location.href = stripePaymentLink;
-    }
-    return;
-  }
+  if (!hasPaid) { openAccessModal(); return; }
 
   const g = document.body.classList.toggle('ghost-mode'); 
   document.getElementById('titleMain').innerText = g ? "Wheel Decider" : "Rigged Wheel Decider"; 
@@ -351,25 +370,96 @@ function toggleGhost() {
 
 // Universal Shortcut: Shift + S
 window.addEventListener('keydown', function(e) {
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
   if (e.shiftKey && (e.key === 'S' || e.key === 's')) {
     e.preventDefault();
     toggleGhost();
   }
 });
 
-// Check for valid subscription key in URL
-window.addEventListener('load', () => {
-  const urlParams = new URLSearchParams(window.location.search);
-  const userKey = urlParams.get('key');
+// --- ACCESS CHECK ---
+async function sha256Hex(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
 
-  if (userKey === CURRENT_VALID_KEY) {
-    localStorage.setItem('subscriptionKey', userKey);
-    hasPaid = true;
-    showNotify("Subscription Verified: Ghost Mode Active!");
-    window.history.replaceState({}, document.title, window.location.pathname);
-  } else if (localStorage.getItem('subscriptionKey') !== CURRENT_VALID_KEY) {
-    hasPaid = false;
-    localStorage.removeItem('subscriptionKey');
+// Returns the server's answer, or null if the server couldn't be reached.
+async function verifyWithServer(payload) {
+  try {
+    const r = await fetch(VERIFY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const data = await r.json();
+    return (typeof data.active === 'boolean') ? data : null;
+  } catch (e) { return null; }
+}
+
+function openAccessModal() {
+  const m = document.getElementById('accessModal');
+  m.style.display = 'flex';
+  document.getElementById('accessError').innerText = '';
+  setTimeout(() => document.getElementById('accessEmail').focus(), 50);
+}
+function closeAccessModal() { document.getElementById('accessModal').style.display = 'none'; }
+function goToCheckout() { window.location.href = PAYMENT_LINK; }
+
+async function submitAccessEmail(ev) {
+  ev.preventDefault();
+  const email = document.getElementById('accessEmail').value.trim();
+  const err = document.getElementById('accessError');
+  const btn = document.getElementById('accessSubmit');
+  btn.disabled = true; btn.innerText = 'Checking…'; err.innerText = '';
+  const res = await verifyWithServer({ email });
+  btn.disabled = false; btn.innerText = 'Unlock';
+  if (res && res.active) {
+    saveAccess({ email: res.email || email.toLowerCase(), checkedAt: Date.now() });
+    closeAccessModal();
+    showNotify('Subscription Verified: Ghost Mode Unlocked! Press Shift+S anytime.');
+  } else if (res) {
+    err.innerText = "We couldn't find an active subscription for that email. Use the email you paid with.";
+  } else {
+    err.innerText = "Couldn't reach the server. Please try again in a moment.";
+  }
+}
+
+window.addEventListener('load', async () => {
+  const params = new URLSearchParams(window.location.search);
+  const sessionId = params.get('session_id');
+  const legacyParam = params.get('key');
+  if (sessionId || legacyParam) window.history.replaceState({}, document.title, window.location.pathname);
+
+  // 1) Just paid: Stripe sends them back with ?session_id=...
+  if (sessionId) {
+    const res = await verifyWithServer({ session_id: sessionId });
+    if (res && res.active) {
+      saveAccess({ email: res.email || null, checkedAt: Date.now() });
+      showNotify('Payment confirmed: Ghost Mode Unlocked! Press Shift+S anytime.');
+      return;
+    }
+    showNotify('Thanks! To unlock, tap Ghost Mode and enter the email you paid with.');
+  }
+
+  // 2) Old shared link (?key=...) or old saved key — honoured until LEGACY_UNTIL
+  const oldSaved = localStorage.getItem('subscriptionKey');
+  if (Date.now() < LEGACY_UNTIL && !readAccess()) {
+    for (const candidate of [legacyParam, oldSaved]) {
+      if (candidate && await sha256Hex(candidate) === LEGACY_KEY_HASH) {
+        saveAccess({ legacy: true, checkedAt: Date.now() });
+        if (candidate === legacyParam) showNotify('Subscription Verified: Ghost Mode Active!');
+        break;
+      }
+    }
+  }
+  if (oldSaved) localStorage.removeItem('subscriptionKey');
+
+  // 3) Returning visitor: re-confirm with Stripe once a day
+  const a = readAccess();
+  if (!a) { hasPaid = false; return; }
+  if (a.legacy) { if (Date.now() >= LEGACY_UNTIL) clearAccess(); return; }
+  if (a.email && Date.now() - (a.checkedAt || 0) > RECHECK_MS) {
+    const res = await verifyWithServer({ email: a.email });
+    if (res && res.active === false) clearAccess();                  // cancelled -> lock
+    else if (res && res.active) saveAccess({ ...a, checkedAt: Date.now() });
+    // server unreachable -> keep them unlocked
   }
 });
 
