@@ -5,6 +5,7 @@
 //
 // Needs one secret in Cloudflare: STRIPE_KEY  (a Stripe *restricted*, read-only key
 // with Read access to: Customers, Subscriptions, Checkout Sessions).
+// Optional plain variable: COMP_EMAILS — comma-separated emails that get free access.
 //
 // POST /verify  { "email": "..." }        -> { active: true/false, email }
 // POST /verify  { "session_id": "cs_..." } -> { active: true/false, email }
@@ -72,6 +73,10 @@ export default {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw) || raw.length > 254) {
           return reply({ active: false, error: "invalid_email" });
         }
+        // Free access list: Cloudflare variable COMP_EMAILS, comma-separated (owner, friends, testers).
+        const comp = String(env.COMP_EMAILS || "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
+        if (comp.includes(raw.toLowerCase())) return reply({ active: true, email: raw.toLowerCase() });
+
         // Stripe matches email exactly, so try as typed and lowercased.
         const variants = [...new Set([raw, raw.toLowerCase()])];
         for (const email of variants) {
