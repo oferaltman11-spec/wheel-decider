@@ -456,6 +456,9 @@ function toggleGhost() {
 
   const g = document.body.classList.toggle('ghost-mode'); 
   if (g) hideNotify(); // never leave a rigging message on screen in Ghost Mode
+  // Disguise the browser tab too, so the tab title doesn't give the prank away
+  if (!window.__seoTitle) window.__seoTitle = document.title;
+  document.title = g ? 'Wheel Spinner' : window.__seoTitle;
   document.getElementById('titleMain').innerText = g ? "Wheel Decider" : "Rigged Wheel Decider"; 
   switchTab('entries'); 
 }
