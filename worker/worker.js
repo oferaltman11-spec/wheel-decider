@@ -11,9 +11,9 @@
 // POST /verify  { "session_id": "cs_..." } -> { active: true/false, email }
 
 const ALLOWED_ORIGINS = [
+  "https://wheelrigger.com",
+  "https://www.wheelrigger.com",
   "https://oferaltman11-spec.github.io",
-  "https://rigged-wheel.com",
-  "https://www.rigged-wheel.com",
 ];
 
 // Subscription states that still count as "paying".
