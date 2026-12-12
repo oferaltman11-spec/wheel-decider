@@ -508,7 +508,6 @@ function toggleFullscreen() {
 function updateFsButton() {
   const b = document.getElementById('fullscreenBtn'); if (!b) return;
   const on = !!fsElement();
-  b.innerText = on ? '✕' : '⛶';
   b.title = on ? 'Exit full screen (Shift + F)' : 'Full screen (Shift + F)';
 }
 document.addEventListener('fullscreenchange', updateFsButton);
