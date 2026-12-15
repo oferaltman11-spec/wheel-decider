@@ -39,8 +39,8 @@
       "operatingSystem": "Any (runs in your web browser)",
       "description": "A spinner wheel where you secretly choose which entry wins, or set the full winning order, then spin it in front of friends. Ghost Mode hides all rigging controls.",
       "offers": [
-        { "@type": "Offer", "name": "Rigged wheel", "price": "0", "priceCurrency": "CAD" },
-        { "@type": "Offer", "name": "Ghost Mode", "price": "3.50", "priceCurrency": "CAD" }
+        { "@type": "Offer", "name": "Rigged wheel", "price": "0", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Ghost Mode", "price": "2.99", "priceCurrency": "USD" }
       ]
     },
     {
@@ -51,7 +51,7 @@
         { "@type": "Question", "name": "Will people be able to tell the wheel is rigged?",
           "acceptedAnswer": { "@type": "Answer", "text": "Not if you use Ghost Mode. It switches the page to a plain, ordinary-looking wheel and hides every rigging control. Press Shift + S to switch it on or off without touching the screen." } },
         { "@type": "Question", "name": "Is the rigged wheel free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Adding names, rigging the result and spinning are free. Ghost Mode, which hides the rigging controls, is $3.50 CAD every two weeks and can be cancelled anytime." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Adding names, rigging the result and spinning are free. Ghost Mode, which hides the rigging controls, is $2.99 USD every two weeks and can be cancelled anytime." } },
         { "@type": "Question", "name": "What can I use a rigged wheel for?",
           "acceptedAnswer": { "@type": "Answer", "text": "Harmless pranks and fun with friends: deciding who does the dishes, who picks the movie, who pays for snacks, or a surprise reveal at a party. Please keep it fun and don't use it for real prize draws, raffles or giveaways where people expect a fair result." } }
       ]
@@ -176,7 +176,7 @@
     <div style="margin:18px 0 12px; height:1px; background:rgba(201,168,76,0.2);"></div>
     <p style="font-size:0.8rem; margin-bottom:10px; opacity:0.8;">Not subscribed yet?</p>
     <div style="display:flex; gap:12px; align-items:center;">
-      <button onclick="goToCheckout()" style="flex:1; background:var(--gold-dark); color:white; border:none; padding:10px; border-radius:6px; cursor:pointer;">Subscribe &middot; $3.50 CAD / 2 weeks</button>
+      <button onclick="goToCheckout()" style="flex:1; background:var(--gold-dark); color:white; border:none; padding:10px; border-radius:6px; cursor:pointer;">Subscribe &middot; $2.99 USD / 2 weeks</button>
       <button onclick="closeAccessModal()" style="background:none; border:none; color:var(--gold); cursor:pointer; font-size:0.85rem;">Cancel</button>
     </div>
     <p style="font-size:0.7rem; margin-top:14px; opacity:0.6;">Trouble unlocking? Email <a href="mailto:riggedwheel@yahoo.com" style="color:inherit;">riggedwheel@yahoo.com</a></p>
@@ -290,7 +290,7 @@
     </details>
     <details>
       <summary>Is the rigged wheel free?</summary>
-      <p>Yes. Adding names, rigging the result and spinning are free. Ghost Mode, which hides the rigging controls, is $3.50 CAD every two weeks and can be cancelled anytime.</p>
+      <p>Yes. Adding names, rigging the result and spinning are free. Ghost Mode, which hides the rigging controls, is $2.99 USD every two weeks and can be cancelled anytime.</p>
     </details>
     <details>
       <summary>What can I use a rigged wheel for?</summary>
@@ -305,7 +305,7 @@
 // Access is checked against Stripe by our Cloudflare Worker: customers unlock with the
 // email they paid with, and lose access automatically when they cancel. No key rotation needed.
 const VERIFY_URL = 'https://wheel-access.riggewheel.workers.dev/verify';
-const PAYMENT_LINK = 'https://buy.stripe.com/28EfZhdj6ewBgtd0pE7IY01';
+const PAYMENT_LINK = 'https://buy.stripe.com/7sY3cv7YMewBdh17S67IY02';
 const RECHECK_MS = 24 * 60 * 60 * 1000;   // re-confirm subscription once a day
 // Old shared-link access (?key=...) keeps working until this date, then those users enter their email.
 const LEGACY_KEY_HASH = '0a338c1577c3a9baa91152c65e94db5752092b2e73b8a8d612faafe3bab78b66';
