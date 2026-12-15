@@ -27,8 +27,12 @@
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 4rem; }
 
   header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
-  .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--gold); text-decoration: none; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--gold); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .logo-icon { width: 1.2em; height: 1.2em; border-radius: 22%; }
   .back { font-size: 0.9rem; color: var(--gold); text-decoration: none; border: 1px solid var(--gold); padding: 7px 16px; border-radius: 20px; }
+  .logo { white-space: nowrap; }
+  .back-short { display: none; }
+  @media (max-width: 520px) { .back-long { display: none; } .back-short { display: inline; } .logo { font-size: 1.35rem; } }
   .back:hover { background: rgba(201,168,76,0.1); }
 
   .hero { text-align: center; padding: 3.5rem 0 2.5rem; }
@@ -95,8 +99,8 @@
 <body>
 <div class="wrap">
   <header>
-    <a class="logo" href="/">Wheel Rigger</a>
-    <a class="back" href="/">← Back to the wheel</a>
+    <a class="logo" href="/"><img class="logo-icon" src="/apple-touch-icon.png" alt="" width="34" height="34">Wheel Rigger</a>
+    <a class="back" href="/">← <span class="back-long">Back to the wheel</span><span class="back-short">Back</span></a>
   </header>
 
   <section class="hero">
