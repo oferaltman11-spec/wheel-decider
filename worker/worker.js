@@ -7,6 +7,7 @@
 // with Read access to: Customers, Subscriptions, Checkout Sessions).
 // Optional plain variable: COMP_EMAILS — comma-separated emails that get free access.
 //
+// Counts as access: an active subscription OR a paid one-time "lifetime" checkout.
 // POST /verify  { "email": "..." }        -> { active: true/false, email }
 // POST /verify  { "session_id": "cs_..." } -> { active: true/false, email }
 
@@ -86,6 +87,11 @@ export default {
             if ((subs.data || []).some((sub) => ACTIVE_STATES.has(sub.status))) {
               return reply({ active: true, email: raw.toLowerCase() });
             }
+          }
+          // Lifetime (one-time) purchase: a completed, paid checkout in "payment" mode.
+          const sessions = await stripe("checkout/sessions?limit=20&status=complete&customer_details[email]=" + encodeURIComponent(email));
+          if ((sessions.data || []).some((s) => s.mode === "payment" && s.payment_status === "paid")) {
+            return reply({ active: true, email: raw.toLowerCase(), lifetime: true });
           }
         }
         return reply({ active: false });
