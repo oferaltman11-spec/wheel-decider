@@ -82,6 +82,32 @@
 
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
   .modal-content { background: var(--felt-dark); border: 1px solid var(--gold); padding: 2rem; border-radius: 12px; width: 100%; max-width: 450px; }
+  .ua { position: relative; max-width: 400px; padding: 2.1rem 1.9rem 1.5rem; text-align: center; border-color: rgba(201,168,76,0.55); background: radial-gradient(120% 70% at 50% 0%, rgba(201,168,76,0.13), transparent 60%), var(--felt-dark); box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+  .ua-close { position: absolute; top: 12px; right: 14px; background: none; border: none; color: var(--text-on-dark); opacity: 0.5; font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 4px 6px; }
+  .ua-close:hover { opacity: 1; }
+  .ua-icon { width: 56px; height: 56px; margin: 0 auto 0.9rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.4); }
+  .ua-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--text-on-dark); }
+  .ua-sub { font-size: 0.9rem; opacity: 0.72; margin: 0.4rem auto 1.1rem; max-width: 300px; }
+  .ua-perks { list-style: none; text-align: left; display: grid; gap: 0.55rem; margin: 0 auto 1.4rem; max-width: 310px; }
+  .ua-perks li { font-size: 0.86rem; padding-left: 1.55rem; position: relative; }
+  .ua-perks li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+  .ua-cta { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 45%, var(--gold-dark) 100%); color: var(--felt-dark); font-weight: 700; font-size: 1rem; padding: 13px 18px; border-radius: 10px; box-shadow: 0 6px 18px rgba(201,168,76,0.25); transition: 0.2s; }
+  .ua-cta span { font-weight: 500; font-size: 0.82rem; opacity: 0.75; }
+  .ua-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(201,168,76,0.35); }
+  .ua-note { font-size: 0.72rem; opacity: 0.55; margin-top: 0.55rem; }
+  .ua-divider { display: flex; align-items: center; gap: 10px; margin: 1.5rem 0 0.8rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.2px; font-family: 'DM Mono', monospace; color: var(--gold-dark); }
+  .ua-divider::before, .ua-divider::after { content: ""; flex: 1; height: 1px; background: rgba(201,168,76,0.22); }
+  .ua-form { display: flex; gap: 0; border: 1px solid rgba(201,168,76,0.45); border-radius: 10px; overflow: hidden; background: rgba(0,0,0,0.22); }
+  .ua-form:focus-within { border-color: var(--gold); }
+  .ua-form input { flex: 1; min-width: 0; background: transparent; border: none; color: var(--text-on-dark); padding: 11px 13px; font-size: 0.9rem; outline: none; font-family: inherit; }
+  .ua-form input::placeholder { color: rgba(240,234,216,0.4); }
+  .ua-form button { background: rgba(201,168,76,0.15); color: var(--gold-light); border: none; border-left: 1px solid rgba(201,168,76,0.35); padding: 0 18px; font-weight: 600; font-size: 0.88rem; cursor: pointer; font-family: inherit; }
+  .ua-form button:hover { background: rgba(201,168,76,0.28); }
+  .ua-form button:disabled { opacity: 0.6; cursor: default; }
+  .ua-error { min-height: 1.1em; margin-top: 6px; font-size: 0.75rem; color: #e57368; text-align: left; }
+  .ua-foot { margin-top: 0.7rem; font-size: 0.75rem; opacity: 0.55; display: flex; justify-content: center; gap: 8px; }
+  .ua-foot a { color: inherit; }
+  .ua-foot a:hover { color: var(--gold-light); }
   body.ghost-mode .modal-content { background: white; color: #2c2416; border-color: #ccc; }
 
   header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0 1rem; border-bottom: 1px solid rgba(201,168,76,0.25); margin-bottom: 2rem; }
@@ -98,7 +124,7 @@
   .fs-btn:hover { background: rgba(201,168,76,0.12); }
   .fs-btn { flex-shrink: 0; }
   @media (max-width: 600px) {
-    #ghostToggleWrapper > span { display: none; }
+    #ghostToggleWrapper > span, .plans-link { display: none; }
     .logo { font-size: 1.35rem !important; }
     #ghostToggleWrapper button { white-space: nowrap; padding: 7px 12px !important; font-size: 0.8rem; }
     .fs-btn { width: 34px; height: 34px; font-size: 0.95rem; }
@@ -167,22 +193,28 @@
   </div>
 </div>
 
-<div id="accessModal" class="modal">
-  <div class="modal-content">
-    <h3 style="margin-bottom:12px; font-family:'Playfair Display';">Unlock Ghost Mode</h3>
-    <p style="font-size:0.8rem; margin-bottom:15px; opacity:0.8;">Already paid? Enter the email you used at checkout.</p>
-    <form id="accessForm" onsubmit="submitAccessEmail(event)">
-      <input id="accessEmail" type="email" required autocomplete="email" placeholder="you@example.com" style="width:100%; background:rgba(0,0,0,0.2); border:1px solid var(--gold-dark); border-radius:8px; color:inherit; padding:12px; font-size:0.95rem; outline:none;">
-      <div id="accessError" style="min-height:1.2em; margin-top:8px; font-size:0.75rem; color:var(--red);"></div>
-      <button id="accessSubmit" type="submit" class="btn-spin" style="width:100%; padding:10px; margin-top:6px;">Unlock</button>
+<div id="accessModal" class="modal" onclick="if(event.target===this)closeAccessModal()">
+  <div class="modal-content ua" role="dialog" aria-modal="true" aria-labelledby="uaTitle">
+    <button class="ua-close" onclick="closeAccessModal()" aria-label="Close">&times;</button>
+    <div class="ua-icon" aria-hidden="true">👻</div>
+    <h3 id="uaTitle" class="ua-title">Unlock Ghost Mode</h3>
+    <p class="ua-sub">Make the wheel look completely random to everyone watching.</p>
+    <ul class="ua-perks">
+      <li>Hides every rigging control and the "Rigged" badge</li>
+      <li>Plain tab title, so nothing gives it away</li>
+      <li>Switch it on instantly with Shift&nbsp;+&nbsp;S</li>
+    </ul>
+    <a class="ua-cta" href="/pricing/">See plans <span>from $2.99</span></a>
+    <p class="ua-note">Lifetime access available · Secure checkout by Stripe</p>
+
+    <div class="ua-divider"><span>Already paid?</span></div>
+    <form id="accessForm" class="ua-form" onsubmit="submitAccessEmail(event)">
+      <input id="accessEmail" type="email" required autocomplete="email" placeholder="Email you paid with" aria-label="Email you paid with">
+      <button id="accessSubmit" type="submit">Unlock</button>
     </form>
-    <div style="margin:18px 0 12px; height:1px; background:rgba(201,168,76,0.2);"></div>
-    <p style="font-size:0.8rem; margin-bottom:10px; opacity:0.8;">Don't have Ghost Mode yet?</p>
-    <div style="display:flex; gap:12px; align-items:center;">
-      <a href="/pricing/" style="flex:1; text-align:center; text-decoration:none; background:var(--gold-dark); color:white; padding:10px; border-radius:6px; font-weight:600;">See plans</a>
-      <button onclick="closeAccessModal()" style="background:none; border:none; color:var(--gold); cursor:pointer; font-size:0.85rem;">Cancel</button>
-    </div>
-    <p style="font-size:0.7rem; margin-top:14px; opacity:0.6;"><a href="https://billing.stripe.com/p/login/eVqdR9fre1JP4Kv5JY7IY00" style="color:inherit;">Manage or cancel subscription</a> · Trouble unlocking? Email <a href="mailto:riggedwheel@yahoo.com" style="color:inherit;">riggedwheel@yahoo.com</a></p>
+    <div id="accessError" class="ua-error" role="alert"></div>
+
+    <p class="ua-foot"><a href="https://billing.stripe.com/p/login/eVqdR9fre1JP4Kv5JY7IY00">Manage subscription</a><span>·</span><a href="mailto:riggedwheel@yahoo.com">Need help?</a></p>
   </div>
 </div>
 
@@ -551,6 +583,7 @@ function openAccessModal() {
   setTimeout(() => document.getElementById('accessEmail').focus(), 50);
 }
 function closeAccessModal() { document.getElementById('accessModal').style.display = 'none'; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('accessModal').style.display === 'flex') closeAccessModal(); });
 function goToCheckout(kind) { window.location.href = (kind === 'lifetime') ? LIFETIME_LINK : PAYMENT_LINK; }
 
 async function submitAccessEmail(ev) {
@@ -564,9 +597,9 @@ async function submitAccessEmail(ev) {
   if (res && res.active) {
     saveAccess({ email: res.email || email.toLowerCase(), checkedAt: Date.now() });
     closeAccessModal();
-    showNotify('Subscription Verified: Ghost Mode Unlocked! Press Shift+S anytime.');
+    showNotify('Ghost Mode unlocked! Press Shift+S anytime.');
   } else if (res) {
-    err.innerText = "We couldn't find an active subscription for that email. Use the email you paid with.";
+    err.innerText = "No active purchase found for that email. Use the email you paid with.";
   } else {
     err.innerText = "Couldn't reach the server. Please try again in a moment.";
   }
