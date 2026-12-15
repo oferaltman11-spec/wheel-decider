@@ -39,7 +39,6 @@
   .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; align-items: stretch; }
   .plan.intro { overflow: hidden; border-color: rgba(192,57,43,0.55); }
   .ribbon { position: absolute; top: 18px; right: -38px; transform: rotate(45deg); background: #c0392b; color: #fff; font-family: 'DM Mono', monospace; font-size: 0.62rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 5px 40px; box-shadow: 0 3px 10px rgba(0,0,0,0.35); }
-  .terms { font-size: 0.74rem; color: var(--muted); background: rgba(0,0,0,0.18); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-top: 0.8rem; }
   .plan { position: relative; background: rgba(255,255,255,0.035); border: 1px solid var(--line); border-radius: 14px; padding: 1.75rem 1.5rem; display: flex; flex-direction: column; }
   .plan.featured { border: 1.5px solid var(--gold); background: linear-gradient(180deg, rgba(201,168,76,0.10), rgba(255,255,255,0.03) 45%); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
   .tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--felt-dark); font-family: 'DM Mono', monospace; font-size: 0.68rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
@@ -59,7 +58,8 @@
   .cta.primary:hover { filter: brightness(1.08); }
   .cta.outline { border: 1px solid var(--gold); color: var(--gold); }
   .cta.outline:hover { background: rgba(201,168,76,0.1); }
-  .fine { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 0.7rem; }
+  .fine { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 0.7rem; min-height: 2.5em; line-height: 1.25; }
+  .fine.renew { color: rgba(240,234,216,0.88); }
 
   .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 2rem; margin: 2rem 0 0; font-size: 0.82rem; color: var(--muted); }
   .trust span::before { content: "• "; color: var(--gold-dark); }
@@ -116,6 +116,7 @@
         <li class="no">"Rigged" badge on screen</li>
       </ul>
       <a class="cta outline" href="/">Use for free</a>
+      <p class="fine">No card needed</p>
     </div>
 
     <div class="plan intro">
@@ -131,7 +132,7 @@
         <li>Shift + S to switch it on instantly</li>
       </ul>
       <a class="cta outline" href="https://buy.stripe.com/00w14ncf29ch2Cnfky7IY04">Start for $0.99</a>
-      <p class="terms">After 48 hours your plan renews at $2.99 USD every 2 weeks until you cancel. Cancel online within 48 hours and you won't be charged again.</p>
+      <p class="fine renew">Renews at $2.99 USD every 2 weeks after 48 hours. Cancel anytime online.</p>
     </div>
 
     <div class="plan">
