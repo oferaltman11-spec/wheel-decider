@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plans & Pricing – Wheel Rigger</title>
+<meta name="description" content="Wheel Rigger plans: rig the wheel for free, or unlock Ghost Mode for $2.99 USD every two weeks or $9.99 USD once for lifetime access.">
+<link rel="canonical" href="https://wheelrigger.com/pricing/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wheel Rigger">
+<meta property="og:title" content="Plans & Pricing – Wheel Rigger">
+<meta property="og:url" content="https://wheelrigger.com/pricing/">
+<meta property="og:image" content="https://wheelrigger.com/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --felt: #1a3a2a; --felt-dark: #0f2218; --gold: #c9a84c; --gold-dark: #9a7a30;
+    --gold-light: #e8c96a; --text-on-dark: #f0ead8; --muted: rgba(240,234,216,0.65);
+    --line: rgba(201,168,76,0.22);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--felt-dark); color: var(--text-on-dark); min-height: 100vh; line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--gold); text-decoration: none; }
+  .back { font-size: 0.9rem; color: var(--gold); text-decoration: none; border: 1px solid var(--gold); padding: 7px 16px; border-radius: 20px; }
+  .back:hover { background: rgba(201,168,76,0.1); }
+
+  .hero { text-align: center; padding: 3.5rem 0 2.5rem; }
+  .eyebrow { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; margin: 0.6rem 0 0.8rem; }
+  .sub { color: var(--muted); max-width: 560px; margin: 0 auto; }
+
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: stretch; }
+  .plan { position: relative; background: rgba(255,255,255,0.035); border: 1px solid var(--line); border-radius: 14px; padding: 1.75rem 1.5rem; display: flex; flex-direction: column; }
+  .plan.featured { border: 1.5px solid var(--gold); background: linear-gradient(180deg, rgba(201,168,76,0.10), rgba(255,255,255,0.03) 45%); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+  .tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gold); color: var(--felt-dark); font-family: 'DM Mono', monospace; font-size: 0.68rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+  .plan h2 { font-size: 1.05rem; font-weight: 600; color: var(--gold-light); }
+  .plan .desc { font-size: 0.85rem; color: var(--muted); margin-top: 4px; min-height: 2.6em; }
+  .price { margin: 1.2rem 0 0.2rem; display: flex; align-items: baseline; gap: 6px; }
+  .price .amt { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 900; line-height: 1; }
+  .price .per { font-size: 0.85rem; color: var(--muted); }
+  .billing { font-size: 0.78rem; color: var(--muted); min-height: 1.3em; }
+  ul { list-style: none; margin: 1.4rem 0 1.6rem; display: grid; gap: 0.6rem; flex: 1; }
+  li { font-size: 0.9rem; padding-left: 1.6rem; position: relative; }
+  li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 600; }
+  li.no { color: rgba(240,234,216,0.4); }
+  li.no::before { content: "–"; color: rgba(240,234,216,0.3); }
+  .cta { display: block; text-align: center; text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 12px 16px; border-radius: 8px; transition: 0.2s; }
+  .cta.primary { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); color: var(--felt-dark); }
+  .cta.primary:hover { filter: brightness(1.08); }
+  .cta.outline { border: 1px solid var(--gold); color: var(--gold); }
+  .cta.outline:hover { background: rgba(201,168,76,0.1); }
+  .fine { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 0.7rem; }
+
+  .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 2rem; margin: 2rem 0 0; font-size: 0.82rem; color: var(--muted); }
+  .trust span::before { content: "• "; color: var(--gold-dark); }
+
+  .already { text-align: center; margin-top: 2.25rem; font-size: 0.92rem; }
+  .already a { color: var(--gold); }
+
+  .faq { max-width: 720px; margin: 4rem auto 0; }
+  .faq h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; text-align: center; margin-bottom: 1.5rem; }
+  details { border-top: 1px solid var(--line); padding: 1rem 0; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::after { content: "+"; color: var(--gold); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); font-size: 0.9rem; margin-top: 0.6rem; }
+
+  footer { text-align: center; margin-top: 3.5rem; font-size: 0.78rem; color: var(--muted); }
+
+  @media (max-width: 820px) {
+    .plans { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .plan.featured { order: -1; }
+    .plan .desc { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/">Wheel Rigger</a>
+    <a class="back" href="/">← Back to the wheel</a>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Plans &amp; pricing</div>
+    <h1>Choose your plan</h1>
+    <p class="sub">Rigging the wheel is always free. Upgrade to Ghost Mode to hide every control, so the wheel looks completely random to everyone watching.</p>
+  </section>
+
+  <section class="plans">
+    <div class="plan">
+      <h2>Free</h2>
+      <p class="desc">Everything you need to rig the wheel.</p>
+      <div class="price"><span class="amt">$0</span></div>
+      <div class="billing">Free forever</div>
+      <ul>
+        <li>Unlimited names and spins</li>
+        <li>Pick who wins the next spin</li>
+        <li>Set the full winning order</li>
+        <li>Full-screen mode</li>
+        <li class="no">Rigging controls stay visible</li>
+        <li class="no">"Rigged" badge on screen</li>
+      </ul>
+      <a class="cta outline" href="/">Use for free</a>
+    </div>
+
+    <div class="plan">
+      <h2>Ghost Mode · 2 weeks</h2>
+      <p class="desc">For a party, a trip or a few weeks of pranks.</p>
+      <div class="price"><span class="amt">$2.99</span><span class="per">USD / 2 weeks</span></div>
+      <div class="billing">Renews every 2 weeks · cancel anytime</div>
+      <ul>
+        <li>Everything in Free</li>
+        <li>Ghost Mode hides all rigging controls</li>
+        <li>No "Rigged" badge, plain tab title</li>
+        <li>Shift + S to switch it on instantly</li>
+        <li>Unlock on any device with your email</li>
+      </ul>
+      <a class="cta outline" href="https://buy.stripe.com/7sY3cv7YMewBdh17S67IY02">Subscribe</a>
+      <p class="fine">Secure checkout by Stripe</p>
+    </div>
+
+    <div class="plan featured">
+      <span class="tag">Best value</span>
+      <h2>Ghost Mode · Lifetime</h2>
+      <p class="desc">Pay once, keep it forever. No subscription.</p>
+      <div class="price"><span class="amt">$9.99</span><span class="per">USD once</span></div>
+      <div class="billing">One-time payment · no renewals</div>
+      <ul>
+        <li>Everything in Free</li>
+        <li>Ghost Mode hides all rigging controls</li>
+        <li>No "Rigged" badge, plain tab title</li>
+        <li>Shift + S to switch it on instantly</li>
+        <li>Unlock on any device with your email</li>
+        <li>All future updates included</li>
+      </ul>
+      <a class="cta primary" href="https://buy.stripe.com/00wbJ192Qdsx6SD4FU7IY03">Get lifetime access</a>
+      <p class="fine">Secure checkout by Stripe</p>
+    </div>
+  </section>
+
+  <div class="trust">
+    <span>Payments handled by Stripe</span>
+    <span>Instant unlock after checkout</span>
+    <span>Receipt sent by email</span>
+  </div>
+
+  <p class="already">Already paid? <a href="/?unlock=1">Unlock Ghost Mode with your email</a></p>
+
+  <section class="faq">
+    <h3>Questions</h3>
+    <details>
+      <summary>How do I get access after paying?</summary>
+      <p>You're sent straight back to the wheel and Ghost Mode unlocks automatically. On another phone or computer, tap Ghost Mode and enter the email you paid with.</p>
+    </details>
+    <details>
+      <summary>How do I cancel the 2-week plan?</summary>
+      <p>Email <a href="mailto:riggedwheel@yahoo.com">riggedwheel@yahoo.com</a> from the address you paid with and we'll cancel it, no questions asked. You won't be charged again.</p>
+    </details>
+    <details>
+      <summary>What's the difference between the two Ghost Mode plans?</summary>
+      <p>They unlock exactly the same features. The 2-week plan renews until you cancel; Lifetime is a single payment and never charges you again.</p>
+    </details>
+    <details>
+      <summary>Is my card information safe?</summary>
+      <p>Checkout is handled entirely by Stripe. Wheel Rigger never sees or stores your card details.</p>
+    </details>
+    <details>
+      <summary>Can I use it for real giveaways or raffles?</summary>
+      <p>Please don't. Wheel Rigger is for harmless fun with friends. Don't use it for prize draws or anything where people expect a fair result.</p>
+    </details>
+  </section>
+
+  <footer>
+    Questions or trouble unlocking? Email <a href="mailto:riggedwheel@yahoo.com">riggedwheel@yahoo.com</a>
+  </footer>
+</div>
+</body>
+</html>

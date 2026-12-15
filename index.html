@@ -92,6 +92,8 @@
   body.ghost-mode .rigged-badge { display: none; }
   header { gap: 12px; }
   #ghostToggleWrapper { margin-left: auto; }
+  .plans-link { color: var(--gold); font-size: 0.85rem; text-decoration: none; margin-right: 4px; }
+  .plans-link:hover { text-decoration: underline; }
   .fs-btn { background: none; border: 1px solid var(--gold); color: var(--gold); width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1.05rem; line-height: 1; display: flex; align-items: center; justify-content: center; }
   .fs-btn:hover { background: rgba(201,168,76,0.12); }
   .fs-btn { flex-shrink: 0; }
@@ -175,11 +177,9 @@
       <button id="accessSubmit" type="submit" class="btn-spin" style="width:100%; padding:10px; margin-top:6px;">Unlock</button>
     </form>
     <div style="margin:18px 0 12px; height:1px; background:rgba(201,168,76,0.2);"></div>
-    <p style="font-size:0.8rem; margin-bottom:10px; opacity:0.8;">Don't have access yet?</p>
-    <button onclick="goToCheckout('lifetime')" style="width:100%; background:var(--gold-dark); color:white; border:none; padding:10px; border-radius:6px; cursor:pointer; font-weight:600;">Lifetime &middot; $9.99 USD one-time</button>
-    <p style="font-size:0.7rem; margin:4px 0 10px; opacity:0.6; text-align:center;">Pay once, keep Ghost Mode forever. No subscription.</p>
+    <p style="font-size:0.8rem; margin-bottom:10px; opacity:0.8;">Don't have Ghost Mode yet?</p>
     <div style="display:flex; gap:12px; align-items:center;">
-      <button onclick="goToCheckout()" style="flex:1; background:none; color:var(--gold); border:1px solid var(--gold-dark); padding:9px; border-radius:6px; cursor:pointer;">Subscribe &middot; $2.99 USD / 2 weeks</button>
+      <a href="/pricing/" style="flex:1; text-align:center; text-decoration:none; background:var(--gold-dark); color:white; padding:10px; border-radius:6px; font-weight:600;">See plans</a>
       <button onclick="closeAccessModal()" style="background:none; border:none; color:var(--gold); cursor:pointer; font-size:0.85rem;">Cancel</button>
     </div>
     <p style="font-size:0.7rem; margin-top:14px; opacity:0.6;">Trouble unlocking? Email <a href="mailto:riggedwheel@yahoo.com" style="color:inherit;">riggedwheel@yahoo.com</a></p>
@@ -195,6 +195,7 @@
   <header>
     <h1 class="logo"><span id="titleMain">Rigged Wheel Decider</span> <span class="rigged-badge">RIGGED</span></h1>
     <div id="ghostToggleWrapper" style="display:flex; align-items:center; gap:10px;">
+      <a href="/pricing/" class="plans-link">Plans</a>
       <span style="font-family:'DM Mono'; font-size:0.65rem; color:var(--gold-dark); opacity:0.7;">Shift + S</span>
       <button onclick="toggleGhost()" style="background:none; border:1px solid var(--gold); color:var(--gold); padding:8px 16px; border-radius:20px; cursor:pointer;">👻 Ghost Mode</button>
     </div>
@@ -293,7 +294,7 @@
     </details>
     <details>
       <summary>Is the rigged wheel free?</summary>
-      <p>Yes. Adding names, rigging the result and spinning are free. Ghost Mode, which hides the rigging controls, is $2.99 USD every two weeks (cancel anytime) or $9.99 USD once for lifetime access.</p>
+      <p>Yes. Adding names, rigging the result and spinning are free. Ghost Mode, which hides the rigging controls, is $2.99 USD every two weeks (cancel anytime) or $9.99 USD once for lifetime access. <a href="/pricing/" style="color:var(--gold);">See plans</a>.</p>
     </details>
     <details>
       <summary>What can I use a rigged wheel for?</summary>
@@ -576,6 +577,10 @@ window.addEventListener('load', async () => {
   const sessionId = params.get('session_id');
   const legacyParam = params.get('key');
   if (sessionId || legacyParam) window.history.replaceState({}, document.title, window.location.pathname);
+  if (params.get('unlock')) {
+    window.history.replaceState({}, document.title, window.location.pathname);
+    if (!readAccess()) openAccessModal(); else showNotify('Ghost Mode is already unlocked on this device. Press Shift+S.');
+  }
 
   // 1) Just paid: Stripe sends them back with ?session_id=...
   if (sessionId) {
